@@ -371,6 +371,9 @@ async def validate_desktop(window, root, address):
     These are automated native-window checks using disposable evidence. System file
     dialogs and operating-system download approval prompts still need interactive review.
     """
+    # Check the real entry point as well as the standalone keyboard helper. A
+    # native bundle must not quietly fall back to text-only Tab traversal.
+    assert QApplication.styleHints().tabFocusBehavior() == Qt.TabFocusBehavior.TabFocusAllControls
     window.resize(800, 520)
     for index in range(9):
         item = window.navigation.item(index)

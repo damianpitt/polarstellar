@@ -6,7 +6,7 @@ An open-source desktop investigation toolkit for Stellar, with read-only Soroban
 Explore accounts, inspect transactions, and understand relationships between counterparties
 from a local desktop workspace.
 
-**Current version: 0.0.32 · Pre-alpha**
+**Current version: 0.0.33 · Pre-alpha**
 
 **Linux-first · Cross-platform Python / Qt application**
 
@@ -32,7 +32,7 @@ PolarStellar is an open-source project, **not affiliated with the Stellar Develo
 
 ## At a glance
 
-| Area | Available in 0.0.32 |
+| Area | Available in 0.0.33 |
 | --- | --- |
 | Account lookup | G-address validation, exact balances/trustlines, signers, thresholds, flags, and reserve sponsorship |
 | Recent activity | Transactions, operations, and payments with independent pagination |
@@ -47,7 +47,7 @@ PolarStellar is an open-source project, **not affiliated with the Stellar Develo
 | Local export | CSV and JSON snapshots with source, coverage, and supporting evidence |
 | Networks | Separate Mainnet and Testnet investigations |
 | Release checks | Opt-in bounded live checks and separate fresh-runner native qualification |
-| Desktop access | Native page/search menus, keyboard graph zoom/fit and session text sizes up to 200% |
+| Desktop access | All-controls Tab traversal, native page/search menus, keyboard graph zoom/fit and session text sizes up to 200% |
 
 > **Pre-alpha:** native portable builds are unsigned preview applications. System installers,
 > signing/notarization, storage-key discovery and source-code verification remain planned.
@@ -62,7 +62,7 @@ artifacts from a successful run while preview releases are being validated. Draf
 are visible only to repository maintainers; published downloads will appear on the
 [Releases page](https://github.com/damianpitt/polarstellar/releases).
 
-Current source version: **0.0.32**. Latest uploaded native candidate: **0.0.31**. Download the Linux x86_64,
+Current source version: **0.0.33**. Latest uploaded native candidate: **0.0.31**. Download the Linux x86_64,
 Windows x86_64 or macOS Apple Silicon archive/checksum artifact from the
 [successful native run](https://github.com/damianpitt/polarstellar/actions/runs/45315599985).
 Each extracted app passed eleven offline desktop checks on a separate fresh hosted runner,
@@ -88,6 +88,11 @@ search. Text size applies to this session and preserves loaded context. At large
 use the existing page/table scrolling. See the [interactive review](docs/INTERACTIVE_ACCEPTANCE.md)
 for macOS observations and pending three-platform acceptance; uploaded 0.0.31 apps retain
 their earlier controls.
+
+Version 0.0.33 makes Tab and Shift+Tab reach normal enabled selectors and buttons even when
+the native theme limits traversal to text/list controls. This applies within PolarStellar
+and does not change OS preferences. Native approval panels and system file dialogs retain
+their own keyboard behavior.
 
 See [native builds and release validation](docs/RELEASES.md) for dependencies, architecture
 selection, platform approval prompts, local builds, and exact validation limits.

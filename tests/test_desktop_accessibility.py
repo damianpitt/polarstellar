@@ -10,11 +10,12 @@ import pytest
 from PySide6.QtCore import QPoint, QPointF, Qt
 from PySide6.QtGui import QAccessible, QWheelEvent
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QGraphicsScene
+from PySide6.QtWidgets import QApplication, QComboBox, QGraphicsScene, QLineEdit, QPushButton
 
 from polarstellar.app.window import MainWindow
 from polarstellar.stellar.service import AccountService
 from polarstellar.ui.graph_view import Canvas, Edge, Node
+from polarstellar.ui.keyboard import enable_keyboard_navigation
 
 
 @pytest.fixture(scope="module")
@@ -177,3 +178,77 @@ def test_node_drag_updates_evidence_arrow_without_navigation(app):
         assert edge.line.toolTip() == "exact transaction evidence"
     finally:
         canvas.close()
+
+
+def test_native_limited_tab_policy_no_longer_skips_contract_selectors(app):
+    """Restore full traversal from a text/list-only native policy and select a format without I/O."""
+    from polarstellar.stellar.models import Network
+    from polarstellar.ui.contract_view import ContractView
+
+    hints = app.styleHints()
+    original = hints.tabFocusBehavior()
+    hints.setTabFocusBehavior(
+        Qt.TabFocusBehavior(
+            Qt.TabFocusBehavior.TabFocusTextControls.value
+            | Qt.TabFocusBehavior.TabFocusListControls.value
+        )
+    )
+    enable_keyboard_navigation(app)
+    view = ContractView(object(), lambda: Network.MAINNET)
+    view.resize(1200, 850)
+    view.show()
+    view.activateWindow()
+    view.detail_tabs.setCurrentIndex(3)
+    view.storage_key.setFocus()
+    QTest.qWait(30)
+    try:
+        QTest.keyClick(view.storage_key, Qt.Key.Key_Backtab)
+        assert view.storage_mode.hasFocus()
+        QTest.keyClick(view.storage_mode, Qt.Key.Key_Down)
+        assert view.storage_mode.currentText() == "ScVal XDR"
+        QTest.keyClick(view.storage_mode, Qt.Key.Key_Tab)
+        assert view.storage_key.hasFocus()
+        QTest.keyClick(view.storage_key, Qt.Key.Key_Tab)
+        assert view.storage_durability.hasFocus()
+        assert view.snapshot is None and view.task is None
+    finally:
+        view.close()
+        hints.setTabFocusBehavior(original)
+
+
+def test_tab_reaches_buttons_skips_disabled_controls_and_can_leave(app):
+    """All-controls traversal reaches an action button without trapping focus or enabling disabled inputs."""
+    from PySide6.QtWidgets import QVBoxLayout, QWidget
+
+    hints = app.styleHints()
+    original = hints.tabFocusBehavior()
+    enable_keyboard_navigation(app)
+    window = QWidget()
+    layout = QVBoxLayout(window)
+    first, disabled, choose, action, last = (
+        QLineEdit(),
+        QComboBox(),
+        QComboBox(),
+        QPushButton("Review"),
+        QLineEdit(),
+    )
+    disabled.setEnabled(False)
+    choose.addItems(["Persistent", "Temporary"])
+    for widget in (first, disabled, choose, action, last):
+        layout.addWidget(widget)
+    window.show()
+    window.activateWindow()
+    first.setFocus()
+    QTest.qWait(30)
+    try:
+        QTest.keyClick(first, Qt.Key.Key_Tab)
+        assert choose.hasFocus() and not disabled.hasFocus()
+        QTest.keyClick(choose, Qt.Key.Key_Tab)
+        assert action.hasFocus()
+        QTest.keyClick(action, Qt.Key.Key_Tab)
+        assert last.hasFocus()
+        QTest.keyClick(last, Qt.Key.Key_Backtab)
+        assert action.hasFocus()
+    finally:
+        window.close()
+        hints.setTabFocusBehavior(original)

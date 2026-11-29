@@ -1,6 +1,6 @@
 # V0.1 acceptance and release gates
 
-Review date: **2026-11-25**. Current source: **0.0.32, pre-alpha**.
+Review date: **2026-11-29**. Current source: **0.0.33, pre-alpha**.
 Latest validated portable native apps: **0.0.31**.
 
 PolarStellar is an open-source project, not affiliated with the Stellar Development Foundation.
@@ -139,6 +139,12 @@ states. Rebuilt native screenshots provide the final rendering evidence. Interac
 remain the documented next step and are not counted as automated passes.
 
 ## Remaining planned slice: interactive release acceptance
+
+The 2026-11-29 follow-up in the [interactive record](INTERACTIVE_ACCEPTANCE.md) adds actual
+live WASM/specification observations and native overwrite confirmation. A verified keyboard
+finding advances source to 0.0.33: Qt's text/list-only native Tab default skipped selectors
+and buttons. Application-level all-controls traversal fixes this without OS preference
+changes. Final source/native rechecks and additional observations are recorded there.
 
 Version 0.0.32 begins this slice with actual macOS native export observations, keyboard/menu
 and text-size improvements, and trackpad regression fixes. See the

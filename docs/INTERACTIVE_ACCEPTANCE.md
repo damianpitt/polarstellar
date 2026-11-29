@@ -1,4 +1,4 @@
-# Interactive candidate review — 2026-11-25
+# Interactive candidate review — 2026-11-25 and 2026-11-29
 
 PolarStellar is an open-source project, not affiliated with the Stellar Development Foundation.
 
@@ -101,6 +101,9 @@ archives, review JSON/CSV and screenshots remain excluded from Git and source pa
 
 ## Remaining release gate and next planned slice
 
+The dated follow-up below records additional completed observations; pending platform and
+clean-machine checks remain open unless explicitly updated there.
+
 Complete interactive clean-machine acceptance on Linux x86_64 and Windows x86_64, and the
 remaining macOS quarantine, physical gesture, scaling and assistive-access checks. Repeat
 native dialogs with save, cancel, declined/accepted overwrite and permission-denied destinations;
@@ -108,3 +111,42 @@ review graph pan/zoom/fit, keyboard focus, 100–200% text and realistic interru
 Also finish targeted live WASM/specification and explicitly supplied storage-key review.
 Fix verified findings and requalify exact portable candidates before a V0.1 release candidate
 or release publication. Keep unavailable checks pending; Mac Intel remains excluded.
+
+## Follow-up — 2026-11-29
+
+The available desktop remains the same macOS 27.2.1 arm64 host. No interactive Linux or
+Windows desktop was available. The initial review used the same extracted 0.0.32 archive
+identified above, without altering OS approval, keyboard or display preferences.
+
+- Inspect the Mainnet router address published in the
+  [Soroswap repository](https://github.com/soroswap/core). Production RPC confirms a WASM
+  instance with hash `4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07`.
+  The desktop loads the pinned code/specification without executing functions. The native
+  JSON export contains **27 declarations**, status Available, specification hash
+  `b4eefb05f8c599cfbd58d951ff25669a9ba01d0bffd7e077c95771e226e744e8`, 34,253-byte WASM,
+  code retrieval ledger 65,738,457 and retrieval time 2026-11-29 18:53:07 UTC. The published
+  address is a sample-selection source, not verification of source-code identity or ownership.
+- Save that specification through the Cocoa panel to a deliberately created disposable
+  review file. Observe the native existing-file alert, choose Replace, receive success,
+  and parse the resulting versioned JSON. Declined overwrite was already checked on
+  2026-11-25; this adds accepted replacement. No personal file is used as the destination.
+- Inspect the published factory and read one explicit persistent symbol key,
+  `PS_REVIEW_MISSING_20261129`. The desktop reports **No entry returned**, RPC ledger
+  65,738,506, exact LedgerKey, source/network/time and the uncertainty notice. This is not
+  evidence that the key never existed. No key enumeration or contract execution occurs.
+- Discover a keyboard-navigation finding: Shift+Tab from the key field skips the format
+  selector and moves to the earlier event-start text field. A disposable native Qt process
+  reports a text/list-only focus policy. Source 0.0.33 chooses all-controls traversal for
+  this application so enabled selectors/buttons can be reached without changing OS settings.
+  Native file panels keep their own platform focus behavior.
+
+Published storage layout for the next explicitly selected positive read:
+[factory storage source](https://github.com/soroswap/core/blob/main/contracts/factory/src/storage.rs).
+The operator chooses the persistent enum variant `PairWasmHash`, encoded as a ScVal vector
+containing that symbol, before querying. Reading one known key does not enumerate storage
+and does not prove the deployed code matches the published source.
+
+Source 0.0.33 validation, local native keyboard recheck, additional storage, permission and
+populated-graph results: pending this follow-up's checks. Uploaded three-platform bundles
+remain 0.0.31. Next planned slice remains closing the unavailable interactive platform and
+clean-machine gates, resolving findings and requalifying exact candidates before V0.1.

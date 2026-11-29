@@ -8,7 +8,7 @@
 ## Project Status
 
 **Idea status:** Locked\
-**Implementation status:** Pre-alpha 0.0.32 with acceptance safeguards for exports and local evidence saves, account authority/sponsorship and activity inspection, bounded multi-hop graphs with local time/type filters and separate path-payment/merge evidence and chronological timelines, checked transaction-result enrichment and live operation effects, optional SQLite cache, CSV/JSON export, asset inspection/discovery with exact filters and pagination, searchable saved investigations with offline resource/transaction/graph/timeline comparison, read-only contract/RPC events with pinned specification declarations, candidate event interpretations with named unions/Results/errors and muxed account identity, explicit storage-key reads and deterministic/live-checked Stellar Asset Contract links, local account/asset/contract watchlists with bounded batch refresh, snapshot-pair comparison, filters and portable JSON transfer, and portable native build validation\
+**Implementation status:** Pre-alpha 0.0.33 with acceptance safeguards for exports and local evidence saves, account authority/sponsorship and activity inspection, bounded multi-hop graphs with local time/type filters and separate path-payment/merge evidence and chronological timelines, checked transaction-result enrichment and live operation effects, optional SQLite cache, CSV/JSON export, asset inspection/discovery with exact filters and pagination, searchable saved investigations with offline resource/transaction/graph/timeline comparison, read-only contract/RPC events with pinned specification declarations, candidate event interpretations with named unions/Results/errors and muxed account identity, explicit storage-key reads and deterministic/live-checked Stellar Asset Contract links, local account/asset/contract watchlists with bounded batch refresh, snapshot-pair comparison, filters and portable JSON transfer, and portable native build validation\
 **Project name:** PolarStellar\
 **Primary category:** Open-source desktop blockchain scanner / explorer / investigation toolkit\
 **Primary network:** Stellar\
@@ -2501,3 +2501,28 @@ Next planned slice: complete remaining clean-machine interactive acceptance on L
 Windows and macOS quarantine, physical gestures, scaling and screen-reader checks; resolve
 findings, repeat exact native candidate qualification and prepare a V0.1 release candidate.
 No V0.1 completion or stable release is implied.
+
+
+## V0.0.33 implemented slice — native keyboard traversal and acceptance follow-up
+
+Native review finds that a text/list-only Tab policy can skip contract format and durability
+selectors and buttons. Choose Qt all-controls traversal before creating the application
+windows and dialogs. Tab/Shift+Tab reach enabled controls with ordinary focus policies;
+disabled controls remain skipped. This affects only the running application and does not
+change OS keyboard/accessibility preferences, system approval panels or native file dialogs.
+Two regression cases cover the restricted-policy scenario, selecting an XDR format without
+network I/O, button access, disabled-control skipping and leaving controls in both directions.
+
+Live Mainnet review loads a pinned WASM contract specification and exports 27 declarations
+through a native panel, including accepted replacement of a disposable review destination.
+An explicit symbol-key read retains a no-entry response with full identity and ledger
+uncertainty. Positive storage-key, permission and populated-graph checks are recorded as
+they complete in docs/INTERACTIVE_ACCEPTANCE.md. Published protocol source is only sample/key
+selection context, not proof that a deployed executable matches that source. No functions
+are executed, no storage keys enumerated and no transactions signed/submitted.
+
+Version 0.0.33 keeps runtime dependencies, schemas, providers and export formats unchanged.
+Uploaded native candidates remain 0.0.31; local review builds and captures stay outside Git.
+Next planned slice: close remaining clean-machine, platform approval, physical gesture and
+assistive-reader gates on available target desktops, resolve findings and requalify an exact
+V0.1 candidate. Automated/source checks do not complete unavailable interactive checks.

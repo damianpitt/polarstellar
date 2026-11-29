@@ -10,6 +10,45 @@ Add upcoming changes here as they are implemented. For each version update, move
 completed entries into a dated section and keep `pyproject.toml`, the package version,
 and the uv lockfile in sync. The application header and `--version` show the package version.
 
+## [0.0.33] - 2026-11-29
+
+### Fixed — keyboard traversal through native controls
+
+- Native macOS review exposed a text/list-only Tab policy: Shift+Tab from a contract storage
+  key skipped the format selector, and ordinary Tab could skip buttons and other selectors.
+  Set Qt's all-controls traversal when PolarStellar starts, before creating windows/dialogs.
+  Tab and Shift+Tab can reach enabled controls with normal Qt focus policies, including
+  storage key format/durability, navigation and export actions. Disabled widgets remain
+  skipped; text-editing behavior and existing application shortcuts are unchanged.
+- The choice applies only to this running Qt application. It does not change macOS keyboard
+  navigation preferences, OS accessibility settings or other applications. Native file
+  panels and operating-system prompts retain their own platform behavior.
+- Add two regression cases: start from a restricted text/list policy, traverse the real
+  contract form and select ScVal XDR without network requests; then check button reachability,
+  disabled-control skipping, forward traversal and reverse traversal. Preserve the original
+  test process's policy after each scenario. Source/native recheck results are recorded below
+  after completion; prior 0.0.32 validation remains historical.
+
+### Acceptance progress and scope
+
+- On the existing macOS host, inspect the published Mainnet Soroswap router, load its
+  hash-pinned WASM specification and export 27 declarations through the native save panel.
+  Confirm replacement of a deliberately created local review file. The resulting JSON
+  preserves contract/network/source, code hash, declaration hash and original retrieval time.
+  Author documentation remains untrusted; no function is executed and no source-code identity
+  is inferred from the protocol's published address.
+- Read one explicitly chosen symbol key from the published factory through the desktop.
+  A no-entry response retains exact key, durability, network, ledger and uncertainty rather
+  than claiming nonexistence. Further positive-key, permission and graph checks are recorded
+  in the dated acceptance follow-up as they complete. No storage enumeration is performed.
+- Keep Linux/Windows interactive checks, clean-consumer-machine approval, OS display scaling
+  and assistive-reader review open where those environments are unavailable. Automated tests
+  and local Mac observations do not complete three-platform V0.1 acceptance.
+- Align package metadata, lockfile, README and scope at 0.0.33. Runtime dependencies, network
+  endpoints, database schemas and export formats are unchanged. Local captures/exports and
+  native review archives remain excluded from Git. Uploaded native candidates remain 0.0.31;
+  no new binary upload or stable release is implied by this source update.
+
 ## [0.0.32] - 2026-11-25
 
 ### Desktop access and acceptance findings

@@ -62,6 +62,7 @@ def main() -> int:
     from polarstellar.storage.investigations import InvestigationStore
     from polarstellar.storage.provider import CachedProvider
     from polarstellar.storage.watchlists import WatchlistStore
+    from polarstellar.ui.keyboard import enable_keyboard_navigation
 
     # Validation never opens the user's existing cache or investigations. Normal
     # launches continue to use the platform's standard application directories.
@@ -69,6 +70,9 @@ def main() -> int:
         tempfile.TemporaryDirectory(prefix="polarstellar-smoke-") if args.smoke_test else None
     )
     app = QApplication(sys.argv)
+    # Native text-only Tab defaults can hide selectors/buttons from keyboard
+    # traversal. Keep every normal Qt control reachable in this app and its dialogs.
+    enable_keyboard_navigation(app)
     app.setApplicationName("PolarStellar")
     app.setOrganizationName("PolarStellar")
     loop = QEventLoop(app)
