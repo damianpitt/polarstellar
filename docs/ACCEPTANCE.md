@@ -144,7 +144,13 @@ The 2026-11-29 follow-up in the [interactive record](INTERACTIVE_ACCEPTANCE.md) 
 live WASM/specification observations and native overwrite confirmation. A verified keyboard
 finding advances source to 0.0.33: Qt's text/list-only native Tab default skipped selectors
 and buttons. Application-level all-controls traversal fixes this without OS preference
-changes. Final source/native rechecks and additional observations are recorded there.
+changes. Source run [46298620753](https://github.com/damianpitt/polarstellar/actions/runs/46298620753)
+passes 672 tests per platform and package checks. The local clean-source 0.0.33 Mac archive
+passes eleven frozen-app checks, native keyboard format/read/export traversal, positive
+persistent storage-key inspection, permission-error recovery, and populated direct-graph
+drag/zoom/pan/fit/evidence review. The interactive record identifies exact sources, counts,
+hashes and scope. Linux/Windows native interactive checks and clean-machine/approval,
+OS scaling and assistive readers remain open; V0.1 is not complete.
 
 Version 0.0.32 begins this slice with actual macOS native export observations, keyboard/menu
 and text-size improvements, and trackpad regression fixes. See the

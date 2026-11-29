@@ -27,7 +27,10 @@ identify each platform archive and matching checksum. Fill the observed fields a
 these automated results do not mark any interactive row passed.
 The later 0.0.32 source/local macOS review is recorded in
 [interactive acceptance](INTERACTIVE_ACCEPTANCE.md); it does not replace the uploaded 0.0.31
-archives or complete this template for unavailable platforms.
+archives or complete this template for unavailable platforms. The 2026-11-29 follow-up
+records the local 0.0.33 keyboard correction, actual native graph gestures, storage inspection
+and permission-error recovery. Keep those dated observations distinct from remaining
+clean-machine, OS approval, display-scaling and assistive-reader checks.
 Use a disposable OS user/VM where possible. Launch the extracted app without installing
 Python or project libraries. Preserve the bundled libraries beside the executable.
 

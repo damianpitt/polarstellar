@@ -1155,7 +1155,10 @@ adds acceptance fixes for export preparation, incomplete payment rows and stale 
 investigation saves. Version 0.0.31 adds completed automated native/fresh-runner checks and
 bounded live provider observations on both networks. The polished cross-platform interface
 requirement still needs interactive acceptance: OS approval prompts, native file dialogs,
-graph gestures, accessibility and any findings from clean-machine review remain pending.
+graph gestures and accessibility must be reviewed on the remaining target desktops.
+Version 0.0.33 records actual Mac keyboard, populated-graph, live specification/storage and
+export-permission review. Clean-machine launch, OS approval, display scaling, assistive
+readers and Linux/Windows interactive gates remain pending, along with any resulting fixes.
 The wider vision includes later trades/offers, monitoring, historical indexing and Hubble.
 See the V0.1 readiness review in the specification for the distinction between implemented
 capabilities and release qualification.

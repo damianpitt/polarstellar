@@ -93,6 +93,14 @@ on Linux x86_64, Windows x86_64 and Apple Silicon.
 
 ## Completed 0.0.31 qualification
 
+The 0.0.33 source update fixes native keyboard traversal and adds further actual Mac
+acceptance results. [Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46298620753)
+passes 672 tests per platform. A local clean-source 0.0.33 Mac archive passes eleven startup
+checks and native keyboard, explicit storage, permission-error and graph review. It is not
+uploaded. The [interactive record](INTERACTIVE_ACCEPTANCE.md) identifies that local archive,
+completed observations and pending platform gates; the public workflow downloads below
+remain 0.0.31 and do not contain the newer source fixes.
+
 The later 0.0.32 source update adds desktop access improvements and records an
 [interactive macOS review](INTERACTIVE_ACCEPTANCE.md). It does not replace these uploaded
 archives or imply that Linux/Windows interactive checks have been completed.

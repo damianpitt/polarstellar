@@ -6,7 +6,22 @@ This is a partial acceptance record, not a completed V0.1 sign-off. Keep observe
 results separate from synthetic widget tests and unavailable clean-machine environments.
 Use [the manual template](MANUAL_ACCEPTANCE.md) to complete the remaining target reviews.
 
-## Candidate and environment
+## Latest status — 2026-11-29
+
+Current source/local Mac candidate: **0.0.33**. Uploaded three-platform bundles: **0.0.31**.
+
+| Check | macOS available host | Linux / Windows interactive review |
+| --- | --- | --- |
+| Keyboard traversal through selectors, buttons and export | Passed on local 0.0.33 | Not run; source regressions pass on both |
+| Accepted/declined overwrite, permission error and successful retry | Passed across the dated 0.0.32/0.0.33 reviews | Not run |
+| Populated direct graph: node drag, wheel zoom, pan, keyboard fit, evidence selection | Passed on local 0.0.33 with one bounded live sample | Not run |
+| Targeted live WASM specification and explicit persistent storage key | Passed on Mainnet through native controls; exact limits below | Not run interactively |
+| Clean consumer-machine launch, approval prompts, OS display scaling and assistive readers | Not run | Not run |
+
+All **672 source tests pass per platform**. These results do not close the interactive
+Linux/Windows gate or establish compatibility with every desktop/OS version.
+
+## Candidate and environment — 2026-11-25
 
 - Downloaded native candidate: **0.0.31**, macOS arm64, from
   [native run 45315599985](https://github.com/damianpitt/polarstellar/actions/runs/45315599985).
@@ -25,7 +40,7 @@ Use [the manual template](MANUAL_ACCEPTANCE.md) to complete the remaining target
   Checksum, clean manifest and deep/strict ad-hoc signature verification passed. This archive
   was extracted for the native recheck and remains local, without a binary upload.
 
-## Observations and pending checks
+## Observations and pending checks — 2026-11-25
 
 | Check | macOS available host | Linux x86_64 | Windows x86_64 |
 | --- | --- | --- | --- |
@@ -140,13 +155,85 @@ identified above, without altering OS approval, keyboard or display preferences.
   this application so enabled selectors/buttons can be reached without changing OS settings.
   Native file panels keep their own platform focus behavior.
 
-Published storage layout for the next explicitly selected positive read:
+Published storage layout used to select one explicit positive read:
 [factory storage source](https://github.com/soroswap/core/blob/main/contracts/factory/src/storage.rs).
 The operator chooses the persistent enum variant `PairWasmHash`, encoded as a ScVal vector
 containing that symbol, before querying. Reading one known key does not enumerate storage
 and does not prove the deployed code matches the published source.
 
-Source 0.0.33 validation, local native keyboard recheck, additional storage, permission and
-populated-graph results: pending this follow-up's checks. Uploaded three-platform bundles
-remain 0.0.31. Next planned slice remains closing the unavailable interactive platform and
-clean-machine gates, resolving findings and requalifying exact candidates before V0.1.
+### Corrected native candidate and keyboard recheck
+
+- Clean source: `af4ca5cb0329f81c88137c73f19bc4742a1cd015`, version **0.0.33**.
+- Local archive: `PolarStellar-0.0.33-macos-arm64.zip`, **51,015,083 bytes**, SHA-256
+  `f6eec00a32998b28d813a39be43b3008137f94fa968eedf74aa13e3e113f35eb`.
+  Exact manifest/version/clean state, archive checksum and deep/strict ad-hoc signature
+  were verified before native review. The build uses Python 3.12.13, PyInstaller 6.22.3
+  and Qt 6.11.2; all eleven extracted-app checks pass using Cocoa and disposable fixtures.
+  The startup check now also requires all-controls keyboard traversal at the real entry point.
+- In that extracted app, supply the explicit ScVal key and use Shift+Tab to reach the format
+  selector. Down selects ScVal XDR; Tab reaches the key, durability and read button. Space
+  starts the read. After acceptance, Tab reaches CSV/JSON export and Space opens the native
+  save panel. This verifies the reported keyboard failure is fixed in the packaged app,
+  without changing OS preferences. These were native keyboard inputs, not QTest calls.
+
+### Exact positive storage-key observation
+
+Factory: `CA4HEQTL2WPEUYKYKCDOHCDNIV4QHNJ7EL4J4NQ6VADP7SYHVRYZ7AW2`, Mainnet,
+durability **Persistent**. Supplied ScVal XDR:
+`AAAAEAAAAAEAAAABAAAADwAAAAxQYWlyV2FzbUhhc2g=` (`Vec[Symbol("PairWasmHash")]`).
+
+The desktop accepts the returned matching entry at RPC ledger **65,738,595**, retrieved
+2026-11-29 **19:04:32 UTC**. Last modification: **65,249,903**; reported live-until ledger:
+**67,323,502**. The exact 32-byte value is
+`18051456816b66f12e773a56f77c5794fac1b1fb7ab6e22d4fad5a412770f73e`.
+This is a raw byte value with no inferred financial units. Native JSON and CSV exports
+retain the request, raw evidence, source, network and ledger metadata. This closes one
+targeted positive read, not temporary-storage, archival/restoration or lifetime-state coverage.
+
+### Permission failure and recovery
+
+Use a deliberately created local directory with write permission removed, containing one
+known original file. Choose that directory in the Cocoa CSV save panel. PolarStellar reports
+the actionable export failure, retains the accepted storage lookup and returns to the UI.
+The denied directory contains only its original unchanged file: no destination or temporary
+file was created. Restore the test directory permissions after inspecting it.
+
+Retry through the native panel to a writable local review directory. The CSV save succeeds;
+parsing confirms the original **65,738,595** lookup ledger and exact bytes remain unchanged.
+The retry does not refetch or silently replace evidence. This tests filesystem permission
+denial; disk-full, sandbox/TCC denial and network filesystems retain their own untested scope.
+
+### Populated native graph review
+
+Choose a public account from one bounded 200-record Horizon payment page, then load its
+first account-payment page through the desktop. Source `https://horizon.stellar.org`, Mainnet,
+retrieval **2026-11-29 19:07:35 UTC**. The accepted page contains **20 records**, seven
+counterparty relationships, no direct-graph exclusions, and an available older-page cursor.
+Loaded record times span **2026-10-27 15:32:33 UTC–2026-11-29 18:54:21 UTC**. These are bounded
+provider observations, not lifetime totals, ownership claims or continuous endpoint health.
+
+Native pointer input moves one counterparty node; its arrow follows. Wheel input zooms the
+populated canvas. After zooming enough to create scrollable content, dragging empty canvas
+pans the view (the visible vertical scroll position changes). Keyboard **0** fits the graph
+again with the moved node retained. Selecting a relationship shows its supporting operation
+IDs, timestamps, exact amounts and transaction hashes. The reviewed outgoing row still totals
+**4,333.4595140 XLM** across six operations. Graph JSON saved through the native panel parses
+with seven relationships and all 20 supporting records, unchanged filters/network/source.
+
+This closes one direct-graph native pointer/keyboard scenario on the available Mac. It does
+not certify physical touchpad momentum/pinch behavior, expanded-graph interaction, accessibility
+readers, other display scales or the unavailable Linux/Windows desktops. Earlier synthetic
+tests retain their separate scope. Local exports/captures remain inside the ignored collection.
+
+### Source validation and remaining gates
+
+[Source run 46298620753](https://github.com/damianpitt/polarstellar/actions/runs/46298620753)
+passed **672 tests per platform** on Linux, macOS and Windows for source `af4ca5c`, plus Ruff,
+locked dependency/version checks and source archive/wheel builds. Local tests, lint/format,
+lockfile and package inspection are also recorded alongside this update. Later documentation
+commits record outcomes; the local archive retains the exact clean build source above.
+
+Uploaded three-platform bundles remain 0.0.31; no binaries were uploaded in this slice.
+Next planned slice: complete interactive clean Linux/Windows review and the remaining macOS
+approval, clean-machine, OS scaling and assistive-reader checks; resolve findings and
+requalify exact native candidates before a V0.1 release candidate. Mac Intel stays excluded.

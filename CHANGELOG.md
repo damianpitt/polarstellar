@@ -26,8 +26,8 @@ and the uv lockfile in sync. The application header and `--version` show the pac
 - Add two regression cases: start from a restricted text/list policy, traverse the real
   contract form and select ScVal XDR without network requests; then check button reachability,
   disabled-control skipping, forward traversal and reverse traversal. Preserve the original
-  test process's policy after each scenario. Source/native recheck results are recorded below
-  after completion; prior 0.0.32 validation remains historical.
+  test process's policy after each scenario. Native startup validation also requires this
+  policy at the real entry point. Prior 0.0.32 validation remains historical.
 
 ### Acceptance progress and scope
 
@@ -39,8 +39,28 @@ and the uv lockfile in sync. The application header and `--version` show the pac
   is inferred from the protocol's published address.
 - Read one explicitly chosen symbol key from the published factory through the desktop.
   A no-entry response retains exact key, durability, network, ledger and uncertainty rather
-  than claiming nonexistence. Further positive-key, permission and graph checks are recorded
-  in the dated acceptance follow-up as they complete. No storage enumeration is performed.
+  than claiming nonexistence. In the corrected 0.0.33 native app, use keyboard traversal to
+  select ScVal XDR, read one supplied persistent `PairWasmHash` key and export it. The returned
+  matching entry retains exact bytes, RPC ledger 65,738,595, modification and live-until
+  evidence. JSON and CSV parse with that same identity/ledger; no storage enumeration,
+  restoration or contract execution is performed.
+- Check a native CSV save to a deliberately read-only review directory. The application
+  reports a useful error and retains accepted evidence; the original file stays unchanged
+  and no destination/temporary file remains. Restore test permissions and retry to a writable
+  folder: the save succeeds with original lookup evidence, without a refetch. This does not
+  test disk-full, TCC/sandbox denial or every filesystem's behavior.
+- Review a populated Mainnet direct graph through native pointer/keyboard input: move a node
+  with its arrow, zoom with the wheel, pan scrollable canvas, fit using **0**, and select
+  supporting transaction evidence. Native JSON export retains seven relationships and
+  20 supporting records; the selected six-operation outgoing total remains 4,333.4595140 XLM.
+  Coverage and cursor remain explicit. This is one bounded sample, not lifetime flow, physical
+  touchpad/momentum certification or expanded-graph acceptance on all platforms.
+- [Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46298620753) passed all
+  **672 tests on each platform**, Ruff, locked version/dependency checks and source archive/
+  wheel builds. Local tests and lint/format pass. A local macOS arm64 archive from clean
+  source `af4ca5c` passes checksum/signature/provenance review and eleven frozen-app checks,
+  then the native keyboard, storage, export and graph checks above. Exact archive hash and
+  observation limits are in the acceptance record. No new portable binaries are uploaded.
 - Keep Linux/Windows interactive checks, clean-consumer-machine approval, OS display scaling
   and assistive-reader review open where those environments are unavailable. Automated tests
   and local Mac observations do not complete three-platform V0.1 acceptance.

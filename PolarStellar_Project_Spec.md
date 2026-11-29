@@ -2516,13 +2516,21 @@ network I/O, button access, disabled-control skipping and leaving controls in bo
 Live Mainnet review loads a pinned WASM contract specification and exports 27 declarations
 through a native panel, including accepted replacement of a disposable review destination.
 An explicit symbol-key read retains a no-entry response with full identity and ledger
-uncertainty. Positive storage-key, permission and populated-graph checks are recorded as
-they complete in docs/INTERACTIVE_ACCEPTANCE.md. Published protocol source is only sample/key
+uncertainty. The corrected native app reads and exports one explicitly supplied persistent
+key with exact bytes, network and ledger/TTL evidence. A real read-only export destination
+produces a recoverable error with original evidence retained; a writable retry succeeds.
+Native pointer/keyboard review covers node drag/arrow updates, wheel zoom, scrollable pan,
+keyboard fit and transaction evidence in a populated seven-relationship/20-record direct
+graph. Detailed bounded observations are in docs/INTERACTIVE_ACCEPTANCE.md. Published protocol source is only sample/key
 selection context, not proof that a deployed executable matches that source. No functions
 are executed, no storage keys enumerated and no transactions signed/submitted.
 
 Version 0.0.33 keeps runtime dependencies, schemas, providers and export formats unchanged.
-Uploaded native candidates remain 0.0.31; local review builds and captures stay outside Git.
+Source CI passes 672 tests per platform, lint, locked dependency/version checks and source
+archive/wheel builds. A clean-source local Mac 0.0.33 archive passes eleven frozen-app checks
+and the native review above. Uploaded native candidates remain 0.0.31; local review builds
+and captures stay outside Git. These checks do not certify expanded graphs, physical
+multitouch/momentum behavior or assistive readers on unavailable target desktops.
 Next planned slice: close remaining clean-machine, platform approval, physical gesture and
 assistive-reader gates on available target desktops, resolve findings and requalify an exact
 V0.1 candidate. Automated/source checks do not complete unavailable interactive checks.
