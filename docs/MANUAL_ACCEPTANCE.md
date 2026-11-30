@@ -21,16 +21,18 @@ PolarStellar is an open-source project, not affiliated with the Stellar Developm
 | Source/native/fresh-runner validation links | Not recorded |
 
 Targets are Linux x86_64, macOS Apple Silicon and Windows x86_64. Mac Intel is excluded.
-The current automated candidate is **0.0.31**, built from
-`6fd97686a644cc9eb252080e20462209d631e5ba`; [downloads and automated evidence](RELEASES.md#completed-0031-qualification)
+The current automated candidate is **0.0.33**, built from
+`d70b243c1595b1473ff5a980855eb303d2488b00`; [downloads and automated evidence](RELEASES.md#0033-native-candidates)
 identify each platform archive and matching checksum. Fill the observed fields above yourself;
 these automated results do not mark any interactive row passed.
-The later 0.0.32 source/local macOS review is recorded in
-[interactive acceptance](INTERACTIVE_ACCEPTANCE.md); it does not replace the uploaded 0.0.31
-archives or complete this template for unavailable platforms. The 2026-11-29 follow-up
+The dated 0.0.32 source/local macOS review is recorded in
+[interactive acceptance](INTERACTIVE_ACCEPTANCE.md); it does not complete this template
+for unavailable platforms. The 2026-11-29 follow-up
 records the local 0.0.33 keyboard correction, actual native graph gestures, storage inspection
 and permission-error recovery. Keep those dated observations distinct from remaining
-clean-machine, OS approval, display-scaling and assistive-reader checks.
+clean-machine, OS approval, display-scaling and assistive-reader checks. The 2026-11-30
+uploads include those source corrections, but have distinct archive hashes and build
+environments; record manual results against the exact downloaded candidate.
 Use a disposable OS user/VM where possible. Launch the extracted app without installing
 Python or project libraries. Preserve the bundled libraries beside the executable.
 

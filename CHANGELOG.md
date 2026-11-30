@@ -60,14 +60,54 @@ and the uv lockfile in sync. The application header and `--version` show the pac
   wheel builds. Local tests and lint/format pass. A local macOS arm64 archive from clean
   source `af4ca5c` passes checksum/signature/provenance review and eleven frozen-app checks,
   then the native keyboard, storage, export and graph checks above. Exact archive hash and
-  observation limits are in the acceptance record. No new portable binaries are uploaded.
+  observation limits are in the acceptance record. No new portable binaries were uploaded
+  with the November 29 source update; the November 30 requalification is recorded below.
 - Keep Linux/Windows interactive checks, clean-consumer-machine approval, OS display scaling
   and assistive-reader review open where those environments are unavailable. Automated tests
   and local Mac observations do not complete three-platform V0.1 acceptance.
 - Align package metadata, lockfile, README and scope at 0.0.33. Runtime dependencies, network
   endpoints, database schemas and export formats are unchanged. Local captures/exports and
-  native review archives remain excluded from Git. Uploaded native candidates remain 0.0.31;
-  no new binary upload or stable release is implied by this source update.
+  native review archives remain excluded from Git. At the November 29 source update,
+  uploaded native candidates remained 0.0.31; no stable release was published.
+
+### Native uploads and requalification — 2026-11-30
+
+- Build and upload portable **0.0.33** archives for Linux x86_64, macOS Apple Silicon and
+  Windows x86_64 from clean source `d70b243c1595b1473ff5a980855eb303d2488b00`. These replace
+  0.0.31 as the latest downloadable test candidates and include the Navigate/View menus,
+  text sizing, graph keyboard/scroll improvements and corrected Tab/Shift+Tab traversal.
+  Keep version 0.0.33 because application code, dependencies, schemas and formats are unchanged.
+- Provide direct archive/checksum, build-report and qualification links in
+  [release documentation](docs/RELEASES.md#0033-native-candidates), with exact SHA-256 values,
+  source identity, native prerequisites and signing limits. Artifact sizes are 89.3 MB Linux,
+  51.4 MB Mac and 64.6 MB Windows, including archive/checksum wrappers. GitHub retains them
+  for 30 days; binaries remain outside source Git. Mac Intel stays excluded. macOS remains
+  ad-hoc signed without notarization; Windows remains unsigned.
+- [Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46299784744) passes
+  672 tests on each platform plus lint, locked dependency/version and package checks. Each
+  native package job also passes 672 tests, then builds/extracts its deliverable and passes
+  eleven offline checks. Review the three downloaded manifests, reports and startup images.
+  All archives identify the expected version, native architecture and clean source commit.
+- On separate fresh hosted runners, verify downloaded checksums, source manifests and absent
+  project/Qt/SDK launcher packages. All three frozen apps pass eleven offline desktop checks
+  with their native Qt plugins. Linux/Windows pass bounded Mainnet/Testnet Horizon/RPC checks
+  on attempt 2. Mac passes Mainnet and both RPC checks but sampled Testnet payment requests
+  time out in all three attempts. Keep its live qualification incomplete and the overall
+  [native run](https://github.com/damianpitt/polarstellar/actions/runs/46326579187) failed;
+  do not present provider timeouts as passed checks. Preserve earlier failure reports and
+  reuse unchanged archives when retrying only failed jobs. Root cause remains unestablished.
+- Record exact request counts, retrieval intervals, retained ledger ranges and coverage.
+  Linux/Windows sample Mainnet failed transactions and available second activity pages;
+  their short Testnet histories do not supply second pages or failed transactions. Two
+  event pages per network stay within bounded 50-ledger discovery windows. All selected
+  contracts are built-in SACs, so WASM specifications are not sampled and storage keys are
+  not queried. No personal database is opened, contract executed or transaction submitted.
+- Keep local `Software GUI` images/exports, private guidance and databases excluded from Git
+  and distributed archives. Earlier native Mac UI observations identify a distinct local
+  archive and do not transfer sign-off to the new hosted bundle. Remaining work includes
+  the Mac Testnet timeout/live recheck, clean-machine OS approval, native dialogs, physical
+  gestures, display scaling, assistive readers and Linux/Windows interactive acceptance.
+  Uploaded pre-alpha candidates do not constitute a V0.1 tag or stable release.
 
 ## [0.0.32] - 2026-11-25
 

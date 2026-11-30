@@ -57,18 +57,20 @@ PolarStellar is an open-source project, **not affiliated with the Stellar Develo
 ### Native downloads
 
 The [Native builds workflow](https://github.com/damianpitt/polarstellar/actions/workflows/native.yml)
-runs manually and produces Linux x86_64, Windows x86_64, and macOS Apple Silicon bundles. Download
-artifacts from a successful run while preview releases are being validated. Draft releases
+runs manually and produces Linux x86_64, Windows x86_64, and macOS Apple Silicon bundles.
+Check each candidate's recorded validation status before downloading. Draft releases
 are visible only to repository maintainers; published downloads will appear on the
 [Releases page](https://github.com/damianpitt/polarstellar/releases).
 
-Current source version: **0.0.33**. Latest uploaded native candidate: **0.0.31**. Download the Linux x86_64,
+Current source and latest uploaded native candidate: **0.0.33**. Download the Linux x86_64,
 Windows x86_64 or macOS Apple Silicon archive/checksum artifact from the
-[successful native run](https://github.com/damianpitt/polarstellar/actions/runs/45315599985).
-Each extracted app passed eleven offline desktop checks on a separate fresh hosted runner,
-then passed bounded live Horizon/RPC checks against Mainnet and Testnet. Earlier Testnet
-payment-history timeouts remain documented; a later passing sample does not establish
-continuous provider availability.
+[native build and qualification run](https://github.com/damianpitt/polarstellar/actions/runs/46326579187).
+All three extracted apps passed eleven offline desktop checks on separate fresh hosted
+runners. Linux and Windows also passed bounded live Horizon/RPC checks on both networks.
+macOS passed Mainnet and both RPC checks, but Testnet Horizon payment requests timed out
+in three attempts. Its live qualification remains incomplete, so the overall native run
+is not green. These are pre-alpha candidates; passing samples do not establish continuous
+provider availability.
 
 Separate `native-validation-<target>` and `qualification-<target>` artifacts contain small
 manifests, reports and screenshots. See [release documentation](docs/RELEASES.md) for direct
@@ -81,13 +83,12 @@ libraries with the executable. Check the matching `.sha256` file and validation 
 These are portable apps rather than system installers; Windows builds are unsigned and
 macOS builds are ad-hoc signed, without notarization.
 
-Version 0.0.32 source adds **Navigate** page/search menus, **View → Text size** (100–200%)
+The uploaded apps include the **Navigate** page/search menus, **View → Text size** (100–200%)
 and focused-graph **+ / − / 0** zoom/fit keys. Page shortcuts are Command+1–9 on macOS and
 Ctrl+1–9 on Linux/Windows; the standard Find shortcut focuses and selects investigation
 search. Text size applies to this session and preserves loaded context. At larger sizes,
 use the existing page/table scrolling. See the [interactive review](docs/INTERACTIVE_ACCEPTANCE.md)
-for macOS observations and pending three-platform acceptance; uploaded 0.0.31 apps retain
-their earlier controls.
+for macOS observations and pending three-platform acceptance.
 
 Version 0.0.33 makes Tab and Shift+Tab reach normal enabled selectors and buttons even when
 the native theme limits traversal to text/list controls. This applies within PolarStellar
@@ -1157,8 +1158,10 @@ bounded live provider observations on both networks. The polished cross-platform
 requirement still needs interactive acceptance: OS approval prompts, native file dialogs,
 graph gestures and accessibility must be reviewed on the remaining target desktops.
 Version 0.0.33 records actual Mac keyboard, populated-graph, live specification/storage and
-export-permission review. Clean-machine launch, OS approval, display scaling, assistive
-readers and Linux/Windows interactive gates remain pending, along with any resulting fixes.
+export-permission review. Fresh 0.0.33 native candidates are uploaded for all three targets;
+the Mac Testnet Horizon timeout remains an incomplete live gate. Clean-machine launch,
+OS approval, display scaling, assistive readers and Linux/Windows interactive gates remain
+pending, along with any resulting fixes.
 The wider vision includes later trades/offers, monitoring, historical indexing and Hubble.
 See the V0.1 readiness review in the specification for the distinction between implemented
 capabilities and release qualification.

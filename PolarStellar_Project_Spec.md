@@ -2528,9 +2528,42 @@ are executed, no storage keys enumerated and no transactions signed/submitted.
 Version 0.0.33 keeps runtime dependencies, schemas, providers and export formats unchanged.
 Source CI passes 672 tests per platform, lint, locked dependency/version checks and source
 archive/wheel builds. A clean-source local Mac 0.0.33 archive passes eleven frozen-app checks
-and the native review above. Uploaded native candidates remain 0.0.31; local review builds
+and the native review above. At the November 29 source update, uploaded native candidates
+remained 0.0.31; local review builds
 and captures stay outside Git. These checks do not certify expanded graphs, physical
 multitouch/momentum behavior or assistive readers on unavailable target desktops.
 Next planned slice: close remaining clean-machine, platform approval, physical gesture and
 assistive-reader gates on available target desktops, resolve findings and requalify an exact
 V0.1 candidate. Automated/source checks do not complete unavailable interactive checks.
+
+
+## V0.0.33 follow-up — native uploads and requalification, 2026-11-30
+
+Build and upload portable 0.0.33 Linux x86_64, macOS Apple Silicon and Windows x86_64
+candidates from clean source `d70b243c1595b1473ff5a980855eb303d2488b00`. They include the
+menu/text/graph access improvements and native keyboard correction. Mac Intel remains
+excluded. No application code, runtime dependency, schema, provider or format changes;
+software version stays 0.0.33. Binaries are 30-day workflow artifacts outside source Git,
+with adjacent checksums, clean-source manifests and separate small validation reports.
+Local Software GUI captures/exports and private application data remain excluded.
+
+Source CI and all three native package jobs pass 672 tests per platform. Each built archive
+and separate fresh-runner check passes eleven offline workflows with native Qt plugins,
+without installed project/Qt/SDK launcher packages. Linux/Windows pass bounded live
+Horizon/RPC checks on both networks on attempt 2. Mac passes Mainnet and both RPC checks,
+but Testnet payment-history requests time out on three sampled accounts/attempts. Its live
+qualification remains incomplete and the overall workflow is failed. Preserve every failed
+report; failed-job retries reuse unchanged archives and do not omit provider checks.
+Root cause remains unestablished. See docs/RELEASES.md and docs/ACCEPTANCE.md for exact
+archive identities, report links, request counts, ledger ranges and platform limits.
+
+Built-in SAC samples do not exercise WASM specifications or explicit storage-key reads.
+Short Testnet histories do not supply second activity pages or failed transactions. These
+bounded observations do not prove lifetime coverage, continuous endpoint health or clean
+consumer-machine usability. New hosted Mac bytes differ from the locally reviewed archive;
+earlier manual observations stay tied to their own exact candidate.
+
+Next planned work: investigate Testnet payment-history timeouts and repeat the Mac live
+gate; complete clean Linux/Windows and remaining Mac OS approval, native dialog, physical
+gesture, display-scaling and assistive-reader review. Resolve observed failures, then qualify
+an exact V0.1 release candidate. Uploaded pre-alpha apps do not complete V0.1 acceptance.

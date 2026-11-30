@@ -61,13 +61,15 @@ and build-tool versions, plus project license and third-party license informatio
 `.sha256` files allow integrity verification. Checksums alone do not authenticate an unsigned
 publisher; obtain both archive and checksum from the same trusted repository release.
 
-Current source version: **0.0.33**; latest uploaded native candidate: **0.0.31**. The native workflow verifies each downloaded bundle
+Current source and latest uploaded native candidates: **0.0.33**. All three bundles pass
+packaging and offline desktop checks. Linux/Windows pass live qualification; macOS remains
+incomplete after Testnet Horizon timeouts. The native workflow verifies each downloaded bundle
 on a separate fresh runtime runner, without installing project/Qt/SDK packages. It verifies
 archive integrity/provenance, eleven offline startup/desktop checks and opt-in live checks
 from the frozen executable against both networks. See [acceptance gates](ACCEPTANCE.md)
 and the [interactive acceptance record](MANUAL_ACCEPTANCE.md) for the distinction between
-automated qualification and remaining manual desktop review. The completed 0.0.31 evidence
-and downloads are recorded below; older version records remain historical.
+automated qualification and remaining manual desktop review. The 0.0.33 downloads and
+per-platform results are recorded below; older version records remain historical.
 
 Source acceptance fixes contain export-preparation
 failures, prevent stale local investigation saves overwriting newer evidence, and disable
@@ -88,18 +90,99 @@ saved transaction/effects comparison through the offline dialog and JSON export,
 and navigation. These checks use local fixtures without network requests or contract execution.
 Native builds and workflow artifact uploads resumed successfully for 0.0.23 on Linux x86_64,
 Windows x86_64 and macOS Apple Silicon only. The completed 0.0.11 checks below remain historical.
-The latest validated native apps are 0.0.31. Packaging runs at selected development steps
-on Linux x86_64, Windows x86_64 and Apple Silicon.
+The latest uploaded native apps are 0.0.33, with the per-platform qualification limits below.
+Packaging runs at selected steps on Linux x86_64, Windows x86_64 and Apple Silicon.
+
+## 0.0.33 native candidates
+
+**Uploaded 2026-11-30.** All three package jobs passed; **Linux and Windows fresh-runner
+qualification passed, while macOS live qualification remains incomplete**. The
+[native run](https://github.com/damianpitt/polarstellar/actions/runs/46326579187) therefore
+has an overall failed conclusion. A failed provider observation is not a release pass.
+These portable pre-alpha candidates are available for testing, without a V0.1 tag or
+published stable release.
+
+All archives were built from clean source `d70b243c1595b1473ff5a980855eb303d2488b00`, version
+**0.0.33**. They include the 0.0.32 Navigate/View menus, session text sizing, graph keyboard
+controls and scroll safeguards, and the 0.0.33 all-controls Tab/Shift+Tab correction.
+[Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46299784744) passed
+**672 tests per platform**, Ruff, locked dependency/version checks and source archive/wheel
+builds. Each native package job independently passed the same 672 tests, then built,
+extracted and launched its archive for eleven offline checks. Downloaded manifests, reports
+and native startup screenshots were reviewed for all three targets.
+
+| Target | Archive/checksum artifact | Uploaded artifact size | Build reports | Fresh-runner qualification |
+| --- | --- | --- | --- | --- |
+| Linux x86_64 | [Download](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336585977) | 89,281,003 bytes (89.3 MB) | [Reports](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336551470) | [Passed, attempt 2](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15335538863) |
+| macOS arm64 | [Download](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15335913721) | 51,390,943 bytes (51.4 MB) | [Reports](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336595717) | [Desktop passed; live failed, attempt 3](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336463298) |
+| Windows x86_64 | [Download](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336402691) | 64,649,014 bytes (64.6 MB) | [Reports](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336620955) | [Passed, attempt 2](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336323605) |
+
+Sizes describe GitHub artifact ZIPs containing the native archive and matching checksum,
+not installed disk usage. Downloads require GitHub access and expire after **30 days**.
+Binaries remain workflow artifacts outside Git; local `Software GUI` captures/exports,
+private guidance and application databases are excluded from distributed archives. Later
+documentation commits record these results; bundled documents retain the build commit above.
+
+SHA-256 values below identify the inner native archives, independently checked after download
+on the fresh runners. They differ from the surrounding GitHub artifact ZIP digests.
+
+| Archive | SHA-256 |
+| --- | --- |
+| `PolarStellar-0.0.33-linux-x86_64.tar.gz` | `5fcdeb713d1e57e555073afe4db7e7d691b74147dd98f96385d0e69e509d0545` |
+| `PolarStellar-0.0.33-macos-arm64.zip` | `15e9d10b9873255b57a42e7cf86e3358c9866138c390ad31dd95c2b53c9d09e1` |
+| `PolarStellar-0.0.33-windows-x86_64.zip` | `98fe23b0f88ea3008d80579619fbc4aee6f0bb82ce2a16fb09ef0c79995cb237` |
+
+Build hosts were Ubuntu 22.04 x86_64, macOS 15 arm64 and Windows Server 2022 x86_64.
+The bundled Python versions are 3.12.14, 3.12.10 and 3.12.10 respectively; PyInstaller is
+6.22.3 and desktop reports identify Qt 6.11.2. Linux/Windows archives are unsigned;
+macOS's ad-hoc bundle signature was verified but it is not Developer ID signed/notarized.
+Mac Intel is excluded. Dependencies, database schemas, provider configuration and software
+version remain unchanged from the tested 0.0.33 source.
+
+Each separate fresh runner verified the checksum, exact source/version/architecture and
+clean manifest, checked that project/Qt/SDK Python packages were absent from its launcher,
+then launched the frozen executable. All eleven offline desktop checks passed with native
+plugins `xcb`, `cocoa` and `windows`. Disposable fixtures exercise navigation at compact size,
+exact balances, export writing, persistence/reopening, SDK/XDR, graph models and TLS support;
+they do not exercise every view or substitute for manual acceptance.
+
+Linux/Windows live checks passed Horizon and RPC workflows independently on Mainnet and
+Testnet. The final Mac observation passed both Mainnet workflows and Testnet RPC, but its
+sampled Testnet account's payment request timed out. The first attempt had the same failure
+on all three targets; the second passed on Linux/Windows while Mac timed out on another
+account. A third Mac-only retry timed out on a further account. Only failed qualification
+jobs were rerun, reusing the original archives; no provider check or timeout was suppressed.
+Earlier failed reports remain available: [Linux attempt 1](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15335804787),
+[Windows attempt 1](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336527254),
+[Mac attempt 1](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336024084)
+and [Mac attempt 2](https://github.com/damianpitt/polarstellar/actions/runs/46326579187/artifacts/15336700514).
+The underlying `live.json` reports identify the Testnet timeout; the summary's generic
+failed-report message alone does not diagnose the provider failure. Its root cause remains
+unestablished. Further timeout investigation and a successful Mac live recheck remain open.
+
+All native live samples selected built-in SACs: WASM specifications were **not sampled** and
+explicit storage keys were **not queried**. Linux/Windows sampled Mainnet failed transactions;
+Testnet failed transactions were not in their final recent pages. Their Mainnet activity
+second pages passed; short Testnet histories ended on the first page. Both networks' event
+checks fetched two bounded pages within a 50-ledger window. Effect pages can be empty.
+Request counts and retained-ledger ranges are in [acceptance evidence](ACCEPTANCE.md).
+
+The earlier local Mac 0.0.33 interactive archive used source `af4ca5c` and Python 3.12.13.
+The new hosted Mac archive has different bytes and provenance; identical application code
+does not transfer its earlier manual sign-off. Clean-machine OS approval, native dialogs,
+physical gestures, display scaling, assistive readers and Linux/Windows interactive review
+remain pending in the [interactive record](INTERACTIVE_ACCEPTANCE.md) and
+[manual template](MANUAL_ACCEPTANCE.md).
 
 ## Completed 0.0.31 qualification
 
-The 0.0.33 source update fixes native keyboard traversal and adds further actual Mac
+At the November 29 source update, 0.0.33 fixed native keyboard traversal and added further actual Mac
 acceptance results. [Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46298620753)
 passes 672 tests per platform. A local clean-source 0.0.33 Mac archive passes eleven startup
 checks and native keyboard, explicit storage, permission-error and graph review. It is not
 uploaded. The [interactive record](INTERACTIVE_ACCEPTANCE.md) identifies that local archive,
-completed observations and pending platform gates; the public workflow downloads below
-remain 0.0.31 and do not contain the newer source fixes.
+completed observations and pending platform gates. The historical 0.0.31 downloads below
+do not contain those fixes; the November 30 uploads above supersede them as test candidates.
 
 The later 0.0.32 source update adds desktop access improvements and records an
 [interactive macOS review](INTERACTIVE_ACCEPTANCE.md). It does not replace these uploaded

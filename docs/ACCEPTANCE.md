@@ -1,7 +1,8 @@
 # V0.1 acceptance and release gates
 
-Review date: **2026-11-29**. Current source: **0.0.33, pre-alpha**.
-Latest validated portable native apps: **0.0.31**.
+Review date: **2026-11-30**. Current source and uploaded native candidates: **0.0.33, pre-alpha**.
+All three package/desktop checks pass. Linux/Windows live qualification passes; Mac Testnet
+Horizon qualification remains incomplete after three payment-history timeouts.
 
 PolarStellar is an open-source project, not affiliated with the Stellar Development Foundation.
 
@@ -137,6 +138,51 @@ Review of the first Windows native screenshot found pale text on light native ta
 Explicit dark tab/pane styling fixes the contrast for normal, selected, hover and disabled
 states. Rebuilt native screenshots provide the final rendering evidence. Interactive checks
 remain the documented next step and are not counted as automated passes.
+
+## Native requalification — 2026-11-30
+
+[Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46299784744) passed all
+**672 tests per platform**, Ruff, locked dependency/version checks and source archive/wheel
+builds. The [native run](https://github.com/damianpitt/polarstellar/actions/runs/46326579187)
+built and uploaded 0.0.33 Linux x86_64, macOS arm64 and Windows x86_64 archives from clean
+source `d70b243c1595b1473ff5a980855eb303d2488b00`. Each package job passed the same 672 tests
+and eleven extracted-app checks. The manifests and native startup screenshots were reviewed.
+
+Separate fresh runners verified checksums/provenance and absent launcher runtime packages;
+all eleven desktop checks passed with native `xcb`, `cocoa` and `windows` plugins. Linux and
+Windows passed both networks' live Horizon/RPC workflows on attempt 2. Mac passed Mainnet
+and both RPC checks, but Testnet account-payment requests timed out in all three attempts.
+Its live gate stays failed and the overall workflow stays red. Earlier failures are retained;
+only failed qualification jobs were retried and no original archive was replaced. Exact
+[downloads, hashes and reports](RELEASES.md#0033-native-candidates) identify every candidate.
+
+Final reviewed frozen-app observations, **2026-11-30 UTC**:
+
+| Target | Live observation interval | Mainnet / Testnet requests | Mainnet RPC retained ledgers | Testnet RPC retained ledgers | Result |
+| --- | --- | --- | --- | --- | --- |
+| Linux x86_64 | 00:09:52–00:09:57 | 29 / 24 | 65,621,300–65,742,259 | 5,873,790–5,994,749 | Passed, attempt 2 |
+| Windows x86_64 | 00:09:50–00:10:03 | 29 / 24 | 65,621,301–65,742,260 | 5,873,790–5,994,749 | Passed, attempt 2 |
+| macOS arm64 | 00:11:13–00:11:30 | 29 / 21 | 65,621,317–65,742,276 | 5,873,809–5,994,768 | Testnet Horizon timeout, attempt 3 |
+
+Counts include discovery and the timed-out Mac request, within the 64-request/150-second
+per-network limits. Both providers reported the expected network passphrases and healthy
+RPC retained ranges. Linux/Windows checked account/activity pagination, successful and failed
+Mainnet transaction/result evidence, effect queries, exact asset identity, native SAC instances
+and two event pages on each network. Their Testnet histories ended after 3 transactions,
+3 operations and 1 payment; no second page or failed transaction was available in those
+bounded samples. No lifetime-history completeness follows from that result.
+
+Mac's Testnet account/transaction/operation reads passed before payments timed out; subsequent
+Testnet RPC checks passed. Its partial Horizon workflow is not counted as passed. All selected
+contracts were built-in SACs, so live WASM specifications were not sampled and explicit
+storage keys were not queried. Earlier targeted native Mac specification/storage review
+remains separately dated and does not fill this new archive's live or manual gates.
+
+The new bundles include the menu, text, graph and keyboard fixes, with unchanged schemas,
+runtime dependencies and version. They exclude local captures/exports and private databases.
+The earlier 0.0.31 automated evidence below remains historical. Clean consumer-machine approval,
+file dialogs, physical gestures, OS scaling and assistive-reader review remain open. No stable
+release or completed V0.1 acceptance is claimed.
 
 ## Remaining planned slice: interactive release acceptance
 

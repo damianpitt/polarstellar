@@ -6,9 +6,11 @@ This is a partial acceptance record, not a completed V0.1 sign-off. Keep observe
 results separate from synthetic widget tests and unavailable clean-machine environments.
 Use [the manual template](MANUAL_ACCEPTANCE.md) to complete the remaining target reviews.
 
-## Latest status — 2026-11-29
+## Latest status — 2026-11-30
 
-Current source/local Mac candidate: **0.0.33**. Uploaded three-platform bundles: **0.0.31**.
+Current source and uploaded three-platform bundles: **0.0.33**. The native UI observations
+below identify the exact local Mac candidates reviewed on November 25 and 29. The November 30
+uploads have separate archive identities; automated results do not transfer manual sign-off.
 
 | Check | macOS available host | Linux / Windows interactive review |
 | --- | --- | --- |
@@ -233,7 +235,37 @@ locked dependency/version checks and source archive/wheel builds. Local tests, l
 lockfile and package inspection are also recorded alongside this update. Later documentation
 commits record outcomes; the local archive retains the exact clean build source above.
 
-Uploaded three-platform bundles remain 0.0.31; no binaries were uploaded in this slice.
+At the November 29 source update, uploaded three-platform bundles remained 0.0.31; no
+binaries were uploaded with that update. The November 30 upload record follows below.
 Next planned slice: complete interactive clean Linux/Windows review and the remaining macOS
 approval, clean-machine, OS scaling and assistive-reader checks; resolve findings and
 requalify exact native candidates before a V0.1 release candidate. Mac Intel stays excluded.
+
+
+## Three-platform uploads and automated recheck — 2026-11-30
+
+Upload version **0.0.33** from clean source
+`d70b243c1595b1473ff5a980855eb303d2488b00` for Linux x86_64, macOS arm64 and Windows x86_64.
+[Source CI](https://github.com/damianpitt/polarstellar/actions/runs/46299784744) and each
+native package job pass **672 tests per platform**. Each extracted bundle and subsequent
+fresh-runner desktop check passes all eleven offline workflows with native Qt plugins.
+All three build manifests, startup screenshots and final qualification reports were reviewed.
+[Downloads and exact archive hashes](RELEASES.md#0033-native-candidates) identify the bundles.
+
+Linux/Windows live checks pass on attempt 2. Mac passes Mainnet and both RPC workflows, but
+its Testnet payment-history request times out in all three attempts. Keep this live gate
+incomplete and the overall native run failed, with previous reports linked in the release
+record. Rechecks reuse the exact archives; no timeout is silently converted into success.
+
+The new hosted Mac archive uses Python **3.12.10** and SHA-256
+`15e9d10b9873255b57a42e7cf86e3358c9866138c390ad31dd95c2b53c9d09e1`.
+The November 29 local review archive used Python **3.12.13**, source `af4ca5c` and a different
+hash. There are no application/test/tool/workflow/dependency changes between that source
+and `d70b243c`, but these are different binary candidates. Prior manual observations remain
+attached to their original archive; automated requalification is not a manual sign-off.
+
+No new interactive Linux/Windows or clean consumer-machine results are claimed. OS approval,
+native dialogs, physical gestures, OS display scaling and assistive-reader gates remain
+open. Local captures/exports stay excluded from Git and native archives. Next planned work:
+investigate the Testnet timeout and repeat the Mac live check, then complete remaining
+interactive gates and resolve findings before qualifying an exact V0.1 release candidate.
